@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+# Broadcom ControlVault 1 (0a5c:5801) exposes a CCID smartcard interface, so
+# 60-fido-id.rules sets ID_SMARTCARD_READER=1 and 70-uaccess.rules then tags it
+# "uaccess", which gives the logged-in user raw USB access (ACL). That would let
+# any user process read fingerprint images from the sensor.
+#
+# Removing the tag later (TAG-=) is not enough: 73-seat-late.rules matches tags
+# set at any point during the event. So clear the flag before 70-uaccess runs.
+# Only root (fprintd, pcscd) may then talk to the device.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0a5c", ATTR{idProduct}=="5801", ENV{ID_SMARTCARD_READER}=""

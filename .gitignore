@@ -1,0 +1,15 @@
+# Build output
+/driver/build/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+
+# Never commit fingerprint data (images, FIR records, templates)
+*.fir
+*.pgm
+*.png
+*.bmp
+*.bin
+capture*

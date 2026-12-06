@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+option('drivers_dir', type: 'string', value: '',
+  description: 'Where to install the TOD module (default: from libfprint-2-tod-1.pc)')
